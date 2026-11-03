@@ -114,7 +114,7 @@ resource "aws_vpc_endpoint" "endpoints" {
     }
   )
   vpc_id             = aws_vpc.main.id
-  service_name       = "com.amazonaws.${data.aws_region.current.id}.${each.value}"
+  service_name       = "com.amazonaws.${data.aws_region.current.region}.${each.value}"
   vpc_endpoint_type  = "Interface"
   subnet_ids         = local.private_subnet_ids
   security_group_ids = [aws_security_group.vpc_endpoints.id]
