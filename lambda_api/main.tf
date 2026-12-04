@@ -47,6 +47,8 @@ resource "aws_api_gateway_rest_api" "api" {
   endpoint_configuration {
     types            = [var.vpc_id != null ? "PRIVATE" : "EDGE"]
     vpc_endpoint_ids = var.endpoint_id != null ? [var.endpoint_id] : null
+    # PRIVATE REST APIs only support dualstack (AWS + hashicorp/aws validation).
+    ip_address_type = var.vpc_id != null ? "dualstack" : null
   }
 }
 
